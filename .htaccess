@@ -1,0 +1,75 @@
+﻿# ============================================================
+# Stop-gap Healthcare System — Apache Configuration
+# ============================================================
+
+Options -Indexes -MultiViews
+
+# ============================================================
+# BLOCK DIRECT WEB ACCESS TO SENSITIVE DIRECTORIES
+# via mod_rewrite — works in .htaccess context
+# ============================================================
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block config/ directory
+    RewriteRule ^config(/.*)?$ - [F,L]
+
+    # Block sql/ directory
+    RewriteRule ^sql(/.*)?$ - [F,L]
+
+    # Block tests/ directory
+    RewriteRule ^tests(/.*)?$ - [F,L]
+
+    # Block includes/ directory
+    RewriteRule ^includes(/.*)?$ - [F,L]
+</IfModule>
+
+# Deny access to hidden files (e.g. .env, .git)
+<FilesMatch "^\.">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order Allow,Deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Deny raw SQL dumps, backups, logs, and shell scripts
+<FilesMatch "\.(sql|bak|log|sh|bat)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order Allow,Deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# ============================================================
+# SECURITY HEADERS
+# ============================================================
+<IfModule mod_headers.c>
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' cdnjs.cloudflare.com fonts.googleapis.com; font-src 'self' fonts.gstatic.com cdnjs.cloudflare.com; img-src 'self' data:; connect-src 'self';"
+    Header always unset X-Powered-By
+    Header always unset Server
+</IfModule>
+
+# ============================================================
+# PHP SETTINGS (production-safe)
+# ============================================================
+<IfModule mod_php.c>
+    php_flag display_errors Off
+    php_flag log_errors On
+    php_value session.cookie_httponly 1
+    php_value session.use_strict_mode 1
+</IfModule>
+
+# ============================================================
+# CHARACTER SET
+# ============================================================
+AddDefaultCharset UTF-8

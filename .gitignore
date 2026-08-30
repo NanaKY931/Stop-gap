@@ -1,0 +1,16 @@
+# Environment / config secrets
+config/database.php
+config/secrets.php
+*.env
+
+# XAMPP / server files
+*.log
+*.bak
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
