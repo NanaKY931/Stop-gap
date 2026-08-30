@@ -3,12 +3,14 @@
 // Stop-gap Database Configuration
 // ============================================================
 
-define('DB_HOST',    '127.0.0.1'); // Use IP (not 'localhost') to force TCP and respect DB_PORT on Windows
-define('DB_PORT',    3307);        // Change here if your MySQL port differs
+// ── TiDB Cloud Serverless ──────────────────────────────────
+define('DB_HOST',    'gateway01.eu-central-1.prod.aws.tidbcloud.com');
+define('DB_PORT',    4000);
 define('DB_NAME',    'stopgap_db');
-define('DB_USER',    'root');
-define('DB_PASS',    '');
+define('DB_USER',    '2a89o5BZsp6B62d.root');
+define('DB_PASS',    'WhTLyLZ2NYi1HvbY');
 define('DB_CHARSET', 'utf8mb4');
+// ───────────────────────────────────────────────────────────
 
 define('APP_NAME',    'Stop-gap');
 define('APP_VERSION', '1.0.0');
@@ -20,6 +22,9 @@ try {
         PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
         PDO::ATTR_EMULATE_PREPARES   => false,
+        // TiDB Cloud Serverless requires SSL (empty CA = use system certs, skip CA bundle)
+        PDO::MYSQL_ATTR_SSL_CA               => '',
+        PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT => false,
     ]);
 } catch (PDOException $e) {
     http_response_code(500);
