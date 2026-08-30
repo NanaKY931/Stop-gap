@@ -246,7 +246,7 @@ require_once __DIR__ . '/includes/header.php';
   <div>
     <strong><?= $pending_transfers ?> pending record transfer(s)</strong> awaiting your acknowledgement.
   </div>
-  <a href="/website/New folder/modules/records/list.php?filter=transfers" class="btn btn-sm" style="margin-left:auto;background:var(--clr-warning-dim);color:var(--clr-warning);border:1px solid rgba(245,158,11,0.3)">
+  <a href="<?= BASE_URL ?>/modules/records/list.php?filter=transfers" class="btn btn-sm" style="margin-left:auto;background:var(--clr-warning-dim);color:var(--clr-warning);border:1px solid rgba(245,158,11,0.3)">
     View Now <i class="fa-solid fa-chevron-right"></i>
   </a>
 </div>
@@ -297,33 +297,33 @@ require_once __DIR__ . '/includes/header.php';
     <div class="section-title">Quick Actions</div>
     <div class="quick-actions mb-xl">
       <?php if (has_role(['doctor','admin'])): ?>
-      <a href="/website/New folder/modules/patients/add.php" class="quick-action-btn">
+      <a href="<?= BASE_URL ?>/modules/patients/add.php" class="quick-action-btn">
         <i class="fa-solid fa-user-plus"></i> Register Patient
       </a>
-      <a href="/website/New folder/modules/records/create.php" class="quick-action-btn">
+      <a href="<?= BASE_URL ?>/modules/records/create.php" class="quick-action-btn">
         <i class="fa-solid fa-file-circle-plus"></i> New Record
       </a>
-      <a href="/website/New folder/modules/prescriptions/create.php" class="quick-action-btn">
+      <a href="<?= BASE_URL ?>/modules/prescriptions/create.php" class="quick-action-btn">
         <i class="fa-solid fa-prescription"></i> Write Prescription
       </a>
       <?php endif; ?>
       <?php if (has_role(['admin'])): ?>
-      <a href="/website/New folder/modules/accounting/billing.php" class="quick-action-btn">
+      <a href="<?= BASE_URL ?>/modules/accounting/billing.php" class="quick-action-btn">
         <i class="fa-solid fa-file-invoice"></i> Create Invoice
       </a>
       <?php endif; ?>
       <?php if (has_role(['pharmacist'])): ?>
-      <a href="/website/New folder/modules/prescriptions/list.php" class="quick-action-btn">
+      <a href="<?= BASE_URL ?>/modules/prescriptions/list.php" class="quick-action-btn">
         <i class="fa-solid fa-pills"></i> Dispense Rx
       </a>
-      <a href="/website/New folder/modules/accounting/inventory.php" class="quick-action-btn">
+      <a href="<?= BASE_URL ?>/modules/accounting/inventory.php" class="quick-action-btn">
         <i class="fa-solid fa-boxes-stacked"></i> Inventory
       </a>
       <?php endif; ?>
-      <a href="/website/New folder/modules/patients/list.php" class="quick-action-btn">
+      <a href="<?= BASE_URL ?>/modules/patients/list.php" class="quick-action-btn">
         <i class="fa-solid fa-magnifying-glass"></i> Find Patient
       </a>
-      <a href="/website/New folder/modules/records/list.php" class="quick-action-btn">
+      <a href="<?= BASE_URL ?>/modules/records/list.php" class="quick-action-btn">
         <i class="fa-solid fa-folder-open"></i> All Records
       </a>
     </div>
@@ -331,7 +331,7 @@ require_once __DIR__ . '/includes/header.php';
     <!-- Recent Patients -->
     <div class="section-title">
       Recent Patients
-      <a href="/website/New folder/modules/patients/list.php">View all <i class="fa-solid fa-arrow-right"></i></a>
+      <a href="<?= BASE_URL ?>/modules/patients/list.php">View all <i class="fa-solid fa-arrow-right"></i></a>
     </div>
     <div class="glass-card" style="overflow:hidden">
       <div class="table-wrapper" style="border:none;border-radius:0">
@@ -360,7 +360,7 @@ require_once __DIR__ . '/includes/header.php';
               <td><?= htmlspecialchars($pt['condition_name'] ?? '—') ?></td>
               <td><span class="text-muted text-sm"><?= date('M d', strtotime($pt['created_at'])) ?></span></td>
               <td>
-                <a href="/website/New folder/modules/patients/view.php?id=<?= $pt['id'] ?>" class="btn btn-ghost btn-sm">
+                <a href="<?= BASE_URL ?>/modules/patients/view.php?id=<?= $pt['id'] ?>" class="btn btn-ghost btn-sm">
                   <i class="fa-solid fa-eye"></i>
                 </a>
               </td>
@@ -375,7 +375,7 @@ require_once __DIR__ . '/includes/header.php';
     <?php if ($role === 'pharmacist' && !empty($pending_prescriptions)): ?>
     <div class="section-title mt-xl">
       Prescriptions To Dispense
-      <a href="/website/New folder/modules/prescriptions/list.php">View all <i class="fa-solid fa-arrow-right"></i></a>
+      <a href="<?= BASE_URL ?>/modules/prescriptions/list.php">View all <i class="fa-solid fa-arrow-right"></i></a>
     </div>
     <div class="glass-card" style="overflow:hidden">
       <div class="table-wrapper" style="border:none;border-radius:0">
@@ -396,7 +396,7 @@ require_once __DIR__ . '/includes/header.php';
                 <span class="badge badge-warning"><?= ucfirst(str_replace('_',' ',$rx['status'])) ?></span>
               </td>
               <td>
-                <a href="/website/New folder/modules/prescriptions/fulfill.php?id=<?= $rx['id'] ?>" class="btn btn-primary btn-sm">
+                <a href="<?= BASE_URL ?>/modules/prescriptions/fulfill.php?id=<?= $rx['id'] ?>" class="btn btn-primary btn-sm">
                   Dispense
                 </a>
               </td>
@@ -412,7 +412,7 @@ require_once __DIR__ . '/includes/header.php';
     <?php if ($role === 'doctor' && !empty($my_records)): ?>
     <div class="section-title mt-xl">
       My Recent Records
-      <a href="/website/New folder/modules/records/list.php">View all <i class="fa-solid fa-arrow-right"></i></a>
+      <a href="<?= BASE_URL ?>/modules/records/list.php">View all <i class="fa-solid fa-arrow-right"></i></a>
     </div>
     <div class="glass-card" style="overflow:hidden">
       <div class="table-wrapper" style="border:none;border-radius:0">
@@ -434,7 +434,7 @@ require_once __DIR__ . '/includes/header.php';
               </td>
               <td class="text-sm text-muted"><?= date('M d', strtotime($rec['created_at'])) ?></td>
               <td>
-                <a href="/website/New folder/modules/records/create.php?id=<?= $rec['id'] ?>" class="btn btn-ghost btn-sm">Edit</a>
+                <a href="<?= BASE_URL ?>/modules/records/create.php?id=<?= $rec['id'] ?>" class="btn btn-ghost btn-sm">Edit</a>
               </td>
             </tr>
             <?php endforeach; ?>
